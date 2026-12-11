@@ -37,7 +37,7 @@
     "@nozomiishii/oxfmt-config": "2.8.2",
     "@nozomiishii/postinstall": "2.8.2",
     "lefthook": "2.3.1",
-    "oxfmt": "0.81.0",
+    "oxfmt": "0.82.0",
     "renovate": "44.264.1"
   },
   "devEngines": {
