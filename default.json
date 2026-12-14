@@ -34,9 +34,9 @@
   "timezone": "Asia/Tokyo",
 
   // 更新 PR の作成を毎日 0:00-4:59 に絞る。
-  // Mend Community の定期 job は 4 時間毎なので、窓を 4 時間より広く取る。
+  // Mend Community の定期 job は 4 時間毎なので、時間帯を 4 時間より広く取る。
   // https://docs.renovatebot.com/mend-hosted/job-scheduling/
-  // 窓を動かすときは brain の Renovate レポート定期実行の時刻 (GROKBOT.md の朝の流れ) も見直す。
+  // 時間帯を変えるときは brain の Renovate レポート定期実行の時刻 (GROKBOT.md の朝の流れ) も見直す。
   // 詳細: docs/更新スケジュール.md
   "schedule": ["* 0-4 * * *"],
 
@@ -204,7 +204,7 @@
     },
 
     // 自前 (nozomiishii/*) パッケージは top-level の minimumReleaseAge (3 日待ち) と
-    // schedule (毎日深夜窓) を解除して即時取り込みする。
+    // schedule (毎日の深夜帯) を解除して即時取り込みする。
     // git-harvest / pm は scope なしで公開している自前パッケージなので明示列挙。
     // packageRules は後方のルールほど優先されるので必ず最後に配置
     // https://docs.renovatebot.com/configuration-options/#packagerules
