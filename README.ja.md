@@ -64,6 +64,10 @@ done
 
 [default.json](./default.json) に全設定を集約。各設定の意図はインラインコメントを参照。
 
+## ドキュメント
+
+設定の設計判断は [docs/README.md](docs/README.md) を参照。
+
 ## tips
 
 ### 関連するパッケージをグループ化して一緒に更新したい

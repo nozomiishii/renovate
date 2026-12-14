@@ -64,6 +64,10 @@ done
 
 All settings are consolidated in [default.json](./default.json). See the inline comments for the intent behind each option.
 
+## Docs
+
+Design notes and decisions for this shared config are collected in [docs/README.md](docs/README.md) (Japanese).
+
 ## tips
 
 ### Group related packages and update them together
