@@ -179,22 +179,12 @@
       "matchPackageNames": ["opentofu/opentofu"]
     },
 
-    // `# renovate:` コメント追跡の docker 依存 (1password/op 等) は digest を書く場所がなく、
-    // docker:pinDigests が毎回 update-failure になるため digest pin だけ外す。
-    // 詳細: docs/docker-datasourceのdigest-pinがupdate-failureになる.md
-    {
-      "description": "Skip digest pinning for custom regex manager deps: no place to write a digest",
-      "matchManagers": ["custom.regex"],
-      "matchDatasources": ["docker"],
-      "pinDigests": false
-    },
-
     // mise の op は aqua の 1password/cli に解決されるが、この aqua パッケージは type: http で
     // GitHub に repo が無く、github-tags lookup が no-result になり更新できない。
     // タグが stable リリースと完全一致する公式 Docker イメージ 1password/op を version oracle にする。
     // versioning は rule 適用前に元 datasource (aqua) 基準で決まるため明示が必須。
     // overrideDatasource: docker にすると docker:pinDigests が効いて mise.toml に書けない digest pin を
-    // 試みるため、custom.regex と同様に pinDigests: false を付ける。
+    // 試みるため、pinDigests: false を付ける（mise manager は custom manager と違い自動抑止の対象外）。
     // 追跡: https://github.com/nozomiishii/renovate/issues/852
     {
       "description": "Look up the mise op dep via the official Docker image: aqua 1password/cli is type: http with no GitHub repo",
