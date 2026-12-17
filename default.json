@@ -1,76 +1,66 @@
 {
-  // エディタ (VS Code 等) で補完・検証を効かせるための JSON Schema 参照
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
 
+  // ## ベースプリセット
   "extends": [
-    // Renovate 推奨一式 (config:recommended + docker/action digest pin +
-    // :pinDevDependencies + security:minimumReleaseAgeNpm (npm 3 日待ち) + :maintainLockFilesWeekly)
+    // 公式の推奨一式（digest 固定・devDependencies 固定・npm 3 日待機・週次 lockfile 更新を含む）
     "config:best-practices",
 
-    // GitHub Action の pin を semver tag (`@v16.6.0`) 前提に切り替える。
-    // major-only tag (`@v16`) は追跡対象から外れ、tag 再ポイントでの差し替え攻撃を防ぐ。
+    // GitHub Actions は完全な semver タグ（@v16.6.0）で追い、タグを書き換える差し替え攻撃を防ぐ。
+    // メジャー単体タグ（@v16）は追跡対象から外れる。
     "helpers:pinGitHubActionDigestsToSemver",
 
-    // 全 PR を chore: prefix に統一 (recommended の :semanticPrefixFixDepsChoreOthers の fix/chore 分けを上書き)
+    // コミットと PR タイトルをスコープなしの「chore:」に統一する
     ":semanticCommitTypeAll(chore)",
-
-    // semantic commit の scope 部分を付けない
     ":semanticCommitScopeDisabled",
 
-    // Dockerfile / Containerfile の `# renovate: ...` annotation 付き `ENV` / `ARG` の `_VERSION` 変数を追従。
-    // 公式 preset (https://docs.renovatebot.com/presets-customManagers/#custommanagersdockerfileversions)。
+    // Dockerfile と Makefile の「# renovate: ...」コメント付き *_VERSION 変数を追う
     "customManagers:dockerfileVersions",
-
-    // Makefile / GNUMakefile / *.mk の `# renovate: ...` annotation 付き `_VERSION` 変数を追従。
-    // 公式 preset (https://docs.renovatebot.com/presets-customManagers/#custommanagersmakefileversions)。
-    // Docker via Makefile pattern (Terraform エコシステム lint tools 等) で使用。
     "customManagers:makefileVersions"
   ],
 
-  // 自動生成 PR に付けるラベル
+  // ## PR の作成
   "labels": ["dependencies"],
-
-  // schedule の基準タイムゾーン (デフォルト UTC)
   "timezone": "Asia/Tokyo",
 
-  // 更新 PR の作成を毎日 0:00-4:59 に絞る。
-  // Mend Community の定期 job は 4 時間毎なので、時間帯を 4 時間より広く取る。
-  // https://docs.renovatebot.com/mend-hosted/job-scheduling/
-  // 時間帯を変えるときは brain の Renovate レポート定期実行の時刻 (GROKBOT.md の朝の流れ) も見直す。
-  // 詳細: docs/更新スケジュール.md
+  // 毎日 0:00〜4:59 にまとめて PR を作る（詳細: docs/更新スケジュール.md）
   "schedule": ["* 0-4 * * *"],
 
-  // 0 = 無制限。デフォルトの 10 並列 / 2 per hour 制限を外して一気に流す
+  // 作成数・同時 PR 数の上限を外して一気に更新する
   "prConcurrentLimit": 0,
   "prHourlyLimit": 0,
 
-  // semantic commit を明示的に on (デフォルト "auto" は history から推測する挙動)
+  // コミット履歴からの自動判定に任せず、常に Conventional Commits を有効にする
   "semanticCommits": "enabled",
 
-  // ^ / ~ を付けず固定バージョンに揃える (デフォルト "auto")
-  // peerDependencies だけは下の packageRules で "bump" に上書き
+  // コンフリクトが起きたときだけリベースし、不要な CI 再実行を減らす
+  "rebaseWhen": "conflicted",
+
+  // ## バージョン更新
+  // ^ や ~ を付けずバージョンを固定する（engines.node と peerDependencies は下で例外設定）
   "rangeStrategy": "pin",
 
-  // メジャー毎に別 PR を作る (例: v3→v4 と v4→v5 を分離)
+  // 複数のメジャー更新があるときは別々の PR に分ける
   "separateMultipleMajor": true,
 
-  // minor / patch は自動マージ。major は下の上書きで無効化
+  // ## 自動マージ
+  // minor・patch は自動マージし、major だけ手動で確認する
   "automerge": true,
   "major": {
     "automerge": false
   },
 
-  // security:minimumReleaseAgeNpm の 3 日待ちを全 datasource に拡張する。値は公式判断 (3 日) を踏襲。
-  // enforce 対象は major/minor/patch のみ。lockFileMaintenance や pin/replacement 等は対象外
-  // (ただし lockFileMaintenance だけは stability-days を post してくるため下記で抑止)。
-  // CVE パッチは vulnerabilityAlerts がバイパスするため影響なし。
-  // https://docs.renovatebot.com/key-concepts/minimum-release-age/#which-update-types-take-minimumreleaseage-into-account
+  // ## セキュリティ
+  // 公開直後の危険な版を踏まないよう、全パッケージで 3 日待ってから更新する。
+  // 脆弱性修正（vulnerabilityAlerts）は待機せずすぐ上がる。
   "minimumReleaseAge": "3 days",
 
-  // lockFileMaintenance は minimumReleaseAge を enforce しないが、グローバル設定があると
-  // `renovate/stability-days` が永遠 PENDING で post される。null override で抑止。
-  // 週 1 回、月曜 0:00-4:59 に実行する。
-  // 詳細: docs/更新スケジュール.md
+  // GitHub Security Advisory に加えて OSV の脆弱性 DB も監視する
+  "osvVulnerabilityAlerts": true,
+
+  // ## lockfile
+  // 毎週月曜 0:00〜4:59 に更新する（詳細: docs/更新スケジュール.md）。
+  // グローバルの minimumReleaseAge があると renovate/stability-days が永遠に保留のまま残るため、null で無効化する。
   "lockFileMaintenance": {
     "schedule": ["* 0-4 * * 1"],
     "statusCheckNames": {
@@ -78,33 +68,31 @@
     }
   },
 
-  // GitHub Security Advisory に加え osv.dev の脆弱性 DB も監視 (デフォルト false)
-  "osvVulnerabilityAlerts": true,
+  // 更新後に lockfile の重複パッケージを整理する
+  "postUpdateOptions": ["pnpmDedupe", "npmDedupe"],
 
-  // base branch に新 commit が来ても conflict が発生するまで rebase しない (ノイズ削減)
-  "rebaseWhen": "conflicted",
-
-  // flake.nix の inputs 更新を有効化 (デフォルト false)
+  // ## 追加マネージャー
+  // flake.nix の inputs を追う
   "nix": {
     "enabled": true
   },
+  // git submodule の参照先コミットを追う
+  "git-submodules": {
+    "enabled": true
+  },
 
-  // Mend Community の 3GB microVM で Node が上限を突き抜けて kernel OOM kill されるのを防ぐ。
-  // 値は Mend 推奨レンジ (1.5-2.5GB) の上限。
+  // ## 実行環境
+  // Mend Community（3GB VM）で Node がメモリ上限を超えて落ちるのを防ぐ。
+  // 値は Mend 推奨レンジ（1.5〜2.5GB）の上限。
   // https://docs.renovatebot.com/mend-hosted/faq/
   // https://github.com/renovatebot/renovate/discussions/40942
   "toolSettings": {
     "nodeMaxMemory": 2560
   },
 
+  // ## パッケージごとのルール（後ろのルールほど優先される）
   "packageRules": [
-    // renovate 本体の更新は頻度が高いので週 1 に絞る
-    // {
-    //   "matchPackageNames": ["renovate"],
-    //   "schedule": ["* 0-8 * * 1"]
-    // },
-
-    // 関連パッケージのグルーピング (個別 PR 乱立を防ぐ)
+    // ### グルーピング
     {
       "groupName": "figma-export",
       "matchPackageNames": ["/figma-export/"]
@@ -117,77 +105,63 @@
       "groupName": "textlint",
       "matchPackageNames": ["/textlint/"]
     },
+    // 片方だけ上がると CI が壊れやすいため一緒に更新する
+    {
+      "groupName": "artifact",
+      "matchPackageNames": ["actions/download-artifact", "actions/upload-artifact"]
+    },
 
-    // TypeScript 7 の Compiler API に typescript-eslint が対応するまで 6.x に固定する。
-    // https://github.com/typescript-eslint/typescript-eslint/issues/10940
+    // ### バージョン指定の例外
+    // engines.node は Vercel などの対応状況に合わせて手動管理するため、>=24 のような範囲指定を固定しない。
+    // すでに固定値（24.17.0 など）を書いているリポジトリではそのまま更新したいので auto にする。
+    {
+      "matchDepTypes": ["engines"],
+      "matchDepNames": ["node"],
+      "rangeStrategy": "auto"
+    },
+    // peerDependencies は互換性を保つため固定せず範囲を広げる
+    {
+      "matchDepTypes": ["peerDependencies"],
+      "rangeStrategy": "bump"
+    },
+
+    // ### 一時的な固定
+    // typescript-eslint が TypeScript 7 に対応するまで 6.x に留める
     // https://github.com/nozomiishii/renovate/issues/815
     {
-      "description": "Keep TypeScript on 6.x until typescript-eslint supports TypeScript 7",
       "matchPackageNames": ["typescript"],
       "allowedVersions": "6.x"
     },
 
-    // drizzle は npm にブランチごとのプレビュー版 (1.0.0-rc.5-ab785fc など) を出す。
-    // semver ではハッシュ部分を文字列で比べるため、古いプレビュー版が最新に見える。
-    // 全 repo で 1.0 の rc を使う方針なので、npm の rc タグに追従させる。
-    // rc タグがあるのは orm / kit / seed だけで、zod などに付けると版が引けないため名前で絞る。
-    // 1.0.0 の GA 後は rc タグが更新されなくなるので、このルールを外す。
+    // ブランチごとのプレビュー版を誤って拾わないよう、rc タグがある 3 パッケージだけ rc を追う。
+    // 1.0.0 正式版が出たらこのルールは削除する。
     // https://github.com/nozomiishii/dev/issues/3310
     {
-      "description": "Follow the drizzle rc dist-tag instead of per-branch preview builds",
       "matchDatasources": ["npm"],
       "matchPackageNames": ["drizzle-orm", "drizzle-kit", "drizzle-seed"],
       "followTag": "rc",
       "groupName": "drizzle"
     },
 
-    // download / upload は片側だけ上がると CI が壊れがちなので一緒に
-    {
-      "matchPackageNames": ["actions/download-artifact", "actions/upload-artifact"],
-      "groupName": "artifact"
-    },
-
-    // engines.node は Vercel 等の対応状況に合わせて手動管理するため、
-    // rangeStrategy を auto にして範囲指定 (>=24) のピン化を防ぐ。
-    // ピン済み (24.17.0) の repo ではそのまま更新される
-    {
-      "matchDepTypes": ["engines"],
-      "matchDepNames": ["node"],
-      "rangeStrategy": "auto"
-    },
-
-    // peerDeps はライブラリ互換性維持のため pin せず範囲を bump
-    {
-      "matchDepTypes": ["peerDependencies"],
-      "rangeStrategy": "bump"
-    },
-
-    // OpenTofu の required_version 追従。
+    // ### 取得先の読み替え
+    // Terraform の required_version を OpenTofu のバージョンとして追う
     // https://github.com/nozomiishii/renovate/issues/712
     {
       "matchDepTypes": ["required_version"],
       "matchDepNames": ["hashicorp/terraform"],
       "overridePackageName": "opentofu/opentofu"
     },
-
-    // OpenTofu は mise.toml (mise manager) と required_version (terraform manager) が
-    // manager ごとに別 PR に分かれるため 1 PR にまとめる。
-    // 詳細: infra の docs/OpenTofuのバージョン管理.md
+    // mise.toml と required_version の更新を 1 つの PR にまとめる（詳細: infra の docs/OpenTofuのバージョン管理.md）。
+    // 上の required_version 読み替え後に一致させるため、必ずその直後に置く。
     {
-      "description": "Group opentofu updates across managers into a single PR",
       "groupName": "opentofu",
       "matchPackageNames": ["opentofu/opentofu"]
     },
 
-    // mise の op は aqua の 1password/cli に解決されるが、この aqua パッケージは type: http で
-    // GitHub に repo が無く、github-tags lookup が no-result になり更新できない。
-    // タグが stable リリースと完全一致する公式 Docker イメージ 1password/op を version oracle にする。
-    // versioning は rule 適用前に元 datasource (aqua) 基準で決まるため明示が必須。
-    // overrideDatasource: docker にすると docker:pinDigests が効いて mise.toml に書けない digest pin を
-    // 試みるため、pinDigests: false を付ける（mise manager は custom manager と違い自動抑止の対象外）。
-    // 追跡: https://github.com/nozomiishii/renovate/issues/852
+    // mise の op は aqua 経由だと更新先を引けないため、タグが一致する公式 Docker イメージを参照する。
+    // versioning は元の aqua 基準になるため明示し、mise.toml に書けない digest pin はオフにする（mise は自動抑止の対象外）。
+    // https://github.com/nozomiishii/renovate/issues/852
     {
-      "description": "Look up the mise op dep via the official Docker image: aqua 1password/cli is type: http with no GitHub repo",
       "matchManagers": ["mise"],
       "matchDepNames": ["op"],
       "overrideDatasource": "docker",
@@ -196,13 +170,9 @@
       "pinDigests": false
     },
 
-    // 自前 (nozomiishii/*) パッケージは top-level の minimumReleaseAge (3 日待ち) と
-    // schedule (毎日の深夜帯) を解除して即時取り込みする。
-    // git-harvest / pm は scope なしで公開している自前パッケージなので明示列挙。
-    // packageRules は後方のルールほど優先されるので必ず最後に配置
-    // https://docs.renovatebot.com/configuration-options/#packagerules
+    // ### 自前パッケージ（他ルールを上書きするため必ず最後に置く）
+    // 3 日待ちと深夜スケジュールを外してすぐ取り込む（git-harvest・pm はスコープなしの自前パッケージ）
     {
-      "description": "Opt nozomiishii self-managed packages out of the minimumReleaseAge delay and the daily schedule",
       "groupName": "nozomiishii",
       "minimumReleaseAge": null,
       "schedule": ["at any time"],
@@ -210,39 +180,30 @@
     }
   ],
 
+  // ## カスタムマネージャー
   "customManagers": [
-    // workflows の `with:` 配下などの `version` / `*_version` key を追従。
+    // GitHub Actions ワークフロー内の「# renovate: ...」直下にある version / *_version
+    // 例:
     //   # renovate: datasource=docker depName=1password/op versioning=semver
     //   version: "2.34.0"
-    //   # renovate: datasource=github-releases depName=opentofu/opentofu
-    //   tofu_version: 1.12.1
     {
-      "description": "Track versions anchored on a `# renovate:` comment: `version` / `*_version` keys in GitHub Actions workflows.",
       "customType": "regex",
       "managerFilePatterns": ["/(^|/)\\.github/workflows/[^/]+\\.yaml$/"],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>[a-zA-Z0-9-._]+?) depName=(?<depName>[^\\s]+?)(?: versioning=(?<versioning>[^\\s]+?))?\\s+[A-Za-z0-9_-]*[Vv][Ee][Rr][Ss][Ii][Oo][Nn]:\\s*[\"']?(?<currentValue>[^\"'\\s]+)"
       ]
     },
-    // lefthook.yaml の `bunx <pkg>@<version>` を追従。
-    // node_modules を作らない非 Node repo 用。
+
+    // lefthook.yaml の「bunx <pkg>@<version>」（非 Node リポジトリ向け）
+    // 例:
     //   # renovate: datasource=npm depName=@nozomiishii/commitlint-config
     //   run: bunx -p @nozomiishii/commitlint-config@1.5.0 nozo-commitlint --edit {1}
     {
-      "description": "Track versions anchored on a `# renovate:` comment: `bunx <pkg>@<version>` in lefthook.yaml.",
       "customType": "regex",
       "managerFilePatterns": ["/(^|/)lefthook\\.ya?ml$/"],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>[a-zA-Z0-9-._]+?) depName=(?<depName>[^\\s]+?)(?: versioning=(?<versioning>[^\\s]+?))?\\s+run:[^\\n]*@(?<currentValue>[^\"'\\s]+)"
       ]
     }
-  ],
-
-  // 更新後に lockfile を自動 dedupe (pnpm dedupe / npm dedupe)
-  "postUpdateOptions": ["pnpmDedupe", "npmDedupe"],
-
-  // git submodule の ref 更新を追従対象にする (デフォルト false)
-  "git-submodules": {
-    "enabled": true
-  }
+  ]
 }
