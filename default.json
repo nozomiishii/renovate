@@ -1,7 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
 
-  // ## ベースプリセット
   "extends": [
     // 公式の推奨一式（digest 固定・devDependencies 固定・npm 3 日待機・週次 lockfile 更新を含む）
     "config:best-practices",
@@ -19,7 +18,6 @@
     "customManagers:makefileVersions"
   ],
 
-  // ## PR の作成
   "labels": ["dependencies"],
   "timezone": "Asia/Tokyo",
 
@@ -36,21 +34,18 @@
   // コンフリクトが起きたときだけリベースし、不要な CI 再実行を減らす
   "rebaseWhen": "conflicted",
 
-  // ## バージョン更新
   // ^ や ~ を付けずバージョンを固定する（engines.node と peerDependencies は下で例外設定）
   "rangeStrategy": "pin",
 
   // 複数のメジャー更新があるときは別々の PR に分ける
   "separateMultipleMajor": true,
 
-  // ## 自動マージ
   // minor・patch は自動マージし、major だけ手動で確認する
   "automerge": true,
   "major": {
     "automerge": false
   },
 
-  // ## セキュリティ
   // 公開直後の危険な版を踏まないよう、全パッケージで 3 日待ってから更新する。
   // 脆弱性修正（vulnerabilityAlerts）は待機せずすぐ上がる。
   "minimumReleaseAge": "3 days",
@@ -58,7 +53,6 @@
   // GitHub Security Advisory に加えて OSV の脆弱性 DB も監視する
   "osvVulnerabilityAlerts": true,
 
-  // ## lockfile
   // 毎週月曜 0:00〜4:59 に更新する（詳細: docs/更新スケジュール.md）。
   // グローバルの minimumReleaseAge があると renovate/stability-days が永遠に保留のまま残るため、null で無効化する。
   "lockFileMaintenance": {
@@ -71,17 +65,16 @@
   // 更新後に lockfile の重複パッケージを整理する
   "postUpdateOptions": ["pnpmDedupe", "npmDedupe"],
 
-  // ## 追加マネージャー
   // flake.nix の inputs を追う
   "nix": {
     "enabled": true
   },
+
   // git submodule の参照先コミットを追う
   "git-submodules": {
     "enabled": true
   },
 
-  // ## 実行環境
   // Mend Community（3GB VM）で Node がメモリ上限を超えて落ちるのを防ぐ。
   // 値は Mend 推奨レンジ（1.5〜2.5GB）の上限。
   // https://docs.renovatebot.com/mend-hosted/faq/
@@ -90,9 +83,9 @@
     "nodeMaxMemory": 2560
   },
 
-  // ## パッケージごとのルール（後ろのルールほど優先される）
+  // 後ろのルールほど優先される
   "packageRules": [
-    // ### グルーピング
+    // 関連パッケージを 1 つの PR にまとめる
     {
       "groupName": "figma-export",
       "matchPackageNames": ["/figma-export/"]
@@ -105,13 +98,13 @@
       "groupName": "textlint",
       "matchPackageNames": ["/textlint/"]
     },
+
     // 片方だけ上がると CI が壊れやすいため一緒に更新する
     {
       "groupName": "artifact",
       "matchPackageNames": ["actions/download-artifact", "actions/upload-artifact"]
     },
 
-    // ### バージョン指定の例外
     // engines.node は Vercel などの対応状況に合わせて手動管理するため、>=24 のような範囲指定を固定しない。
     // すでに固定値（24.17.0 など）を書いているリポジトリではそのまま更新したいので auto にする。
     {
@@ -119,13 +112,13 @@
       "matchDepNames": ["node"],
       "rangeStrategy": "auto"
     },
+
     // peerDependencies は互換性を保つため固定せず範囲を広げる
     {
       "matchDepTypes": ["peerDependencies"],
       "rangeStrategy": "bump"
     },
 
-    // ### 一時的な固定
     // typescript-eslint が TypeScript 7 に対応するまで 6.x に留める
     // https://github.com/nozomiishii/renovate/issues/815
     {
@@ -143,7 +136,6 @@
       "groupName": "drizzle"
     },
 
-    // ### 取得先の読み替え
     // Terraform の required_version を OpenTofu のバージョンとして追う
     // https://github.com/nozomiishii/renovate/issues/712
     {
@@ -151,6 +143,7 @@
       "matchDepNames": ["hashicorp/terraform"],
       "overridePackageName": "opentofu/opentofu"
     },
+
     // mise.toml と required_version の更新を 1 つの PR にまとめる（詳細: infra の docs/OpenTofuのバージョン管理.md）。
     // 上の required_version 読み替え後に一致させるため、必ずその直後に置く。
     {
@@ -170,8 +163,8 @@
       "pinDigests": false
     },
 
-    // ### 自前パッケージ（他ルールを上書きするため必ず最後に置く）
-    // 3 日待ちと深夜スケジュールを外してすぐ取り込む（git-harvest・pm はスコープなしの自前パッケージ）
+    // 自前パッケージは 3 日待ちと深夜スケジュールを外してすぐ取り込む（git-harvest・pm はスコープなしの自前パッケージ）。
+    // 他ルールを上書きするため必ず最後に置く。
     {
       "groupName": "nozomiishii",
       "minimumReleaseAge": null,
@@ -180,7 +173,6 @@
     }
   ],
 
-  // ## カスタムマネージャー
   "customManagers": [
     // GitHub Actions ワークフロー内の「# renovate: ...」直下にある version / *_version
     // 例:
