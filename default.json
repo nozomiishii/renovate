@@ -5,8 +5,8 @@
     // 公式の推奨一式（digest 固定・devDependencies 固定・npm 3 日待機・週次 lockfile 更新を含む）
     "config:best-practices",
 
-    // GitHub Actions は完全な semver タグ（@v16.6.0）で追い、タグを書き換える差し替え攻撃を防ぐ。
-    // メジャー単体タグ（@v16）は追跡対象から外れる。
+    // GitHub Actions は完全な semver タグ（例: @v1.2.3）で追い、タグを書き換える差し替え攻撃を防ぐ。
+    // メジャー単体タグ（例: @v1）は追跡対象から外れる。
     "helpers:pinGitHubActionDigestsToSemver",
 
     // コミットと PR タイトルをスコープなしの「chore:」に統一する
