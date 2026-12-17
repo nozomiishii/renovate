@@ -186,20 +186,20 @@ importers:
   .:
     devDependencies:
       '@nozomiishii/commitlint-config':
-        specifier: 2.9.0
-        version: 2.9.0(conventional-commits-parser@7.1.5)
+        specifier: 2.10.0
+        version: 2.10.0(conventional-commits-parser@7.1.5)
       '@nozomiishii/lefthook-config':
-        specifier: 2.9.0
-        version: 2.9.0(lefthook@2.3.2)
+        specifier: 2.10.0
+        version: 2.10.0(lefthook@2.3.2)
       '@nozomiishii/markdownlint-cli2-config':
-        specifier: 2.9.0
-        version: 2.9.0(supports-color@7.2.0)
+        specifier: 2.10.0
+        version: 2.10.0(supports-color@7.2.0)
       '@nozomiishii/oxfmt-config':
-        specifier: 2.9.0
-        version: 2.9.0(oxfmt@0.82.0)
+        specifier: 2.10.0
+        version: 2.10.0(oxfmt@0.82.0)
       '@nozomiishii/postinstall':
-        specifier: 2.9.0
-        version: 2.9.0
+        specifier: 2.10.0
+        version: 2.10.0
       lefthook:
         specifier: 2.3.2
         version: 2.3.2
@@ -496,28 +496,28 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@nozomiishii/commitlint-config@2.9.0':
-    resolution: {integrity: sha512-O8WTiWAjX/lHdjBr+APkgfXZvUR7mCYipkUlIOTMitxwI1CaeQpHICqt3zKwQios+BqGIg7EW2JMHRqnJejdzg==}
+  '@nozomiishii/commitlint-config@2.10.0':
+    resolution: {integrity: sha512-02cQDOPss5kuwKUM0AIOAuQHY5fwmnwec/wvtXycWKXP8+/zAPwE+AQJ7cpsUHiZZVDBXT9PX49EKjrq6O1sAQ==}
     hasBin: true
 
-  '@nozomiishii/lefthook-config@2.9.0':
-    resolution: {integrity: sha512-jvxFUcuViIV/A+Qi8DItrpnNpfu53Zml3ox/YUFn1JBh+ZkrtFfvhX17ERst4Gb6Ng9kTErjHWGafc35mr4+5Q==}
+  '@nozomiishii/lefthook-config@2.10.0':
+    resolution: {integrity: sha512-6Pez5QV82zNrskgX/kc2Y0hWlqM8ebloM5H6isf/b2TXS+R8Q2yintzQFvBuODeyqA4Dy43jfNHhOC6jfqWiXQ==}
     hasBin: true
     peerDependencies:
       lefthook: 2.3.2
 
-  '@nozomiishii/markdownlint-cli2-config@2.9.0':
-    resolution: {integrity: sha512-fws1f93svfUX9idCupgSdz+fSBa5WZkf3rN9X6/XJdlYjjJEEk9+0wRgBzrrc+RM3e3/usO3mdTZSX0nbIqC7w==}
+  '@nozomiishii/markdownlint-cli2-config@2.10.0':
+    resolution: {integrity: sha512-h+/6xNvCxVwJCpIP2n/se0ykxp0KqKmNF1HFa0bqcZMM+kvSu9wZS37bcTKLZSIkcXSUdGK11JT1VBBWwBVQrg==}
     hasBin: true
 
-  '@nozomiishii/oxfmt-config@2.9.0':
-    resolution: {integrity: sha512-NBK9vI+TRlCtBIhwe4NOSfpwK7svm6LpuT2a1pFX9zByv3xTgXJ0ngZaW98Erm1TpB7k8CRhVGHF986Lsdj8Eg==}
+  '@nozomiishii/oxfmt-config@2.10.0':
+    resolution: {integrity: sha512-77oNn9UiqnhiKHD/t8tbpAuY9LohRWjDfQE8q/E6qQgiP0JdaYaf3fTC1snyZg82yt3jLRVZF+o0iV4ZlpmEgg==}
     hasBin: true
     peerDependencies:
       oxfmt: 0.82.0
 
-  '@nozomiishii/postinstall@2.9.0':
-    resolution: {integrity: sha512-crtzWSNKkbdt51c7iRmRRRlnsaBmxPZJfbsQ1tY09oZMeQVRiyZQcwVLyl7TvauTToqFmETzO0gMXOrnO4d82g==}
+  '@nozomiishii/postinstall@2.10.0':
+    resolution: {integrity: sha512-AWKp0OI/YTLFfQRV8F6morvPJHAQD4X205RbbiZyOecWHIYqYc28oZe/bv6YSAOI9KhzfEBNLdJ0Cik5fG1ZhA==}
     hasBin: true
 
   '@npmcli/fs@5.0.0':
@@ -3660,7 +3660,7 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.3
 
-  '@nozomiishii/commitlint-config@2.9.0(conventional-commits-parser@7.1.5)':
+  '@nozomiishii/commitlint-config@2.10.0(conventional-commits-parser@7.1.5)':
     dependencies:
       '@commitlint/cli': 21.3.0(conventional-commits-parser@7.1.5)
       '@commitlint/config-conventional': 21.3.0
@@ -3670,22 +3670,22 @@ snapshots:
       - conventional-commits-parser
       - typescript
 
-  '@nozomiishii/lefthook-config@2.9.0(lefthook@2.3.2)':
+  '@nozomiishii/lefthook-config@2.10.0(lefthook@2.3.2)':
     dependencies:
       git-harvest: 0.3.7
       lefthook: 2.3.2
 
-  '@nozomiishii/markdownlint-cli2-config@2.9.0(supports-color@7.2.0)':
+  '@nozomiishii/markdownlint-cli2-config@2.10.0(supports-color@7.2.0)':
     dependencies:
       markdownlint-cli2: 0.24.2(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
 
-  '@nozomiishii/oxfmt-config@2.9.0(oxfmt@0.82.0)':
+  '@nozomiishii/oxfmt-config@2.10.0(oxfmt@0.82.0)':
     dependencies:
       oxfmt: 0.82.0
 
-  '@nozomiishii/postinstall@2.9.0':
+  '@nozomiishii/postinstall@2.10.0':
     dependencies:
       figlet: 1.13.0
       zx: 8.8.5
