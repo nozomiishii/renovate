@@ -34,7 +34,7 @@
   // コンフリクトが起きたときだけリベースし、不要な CI 再実行を減らす
   "rebaseWhen": "conflicted",
 
-  // ^ や ~ を付けずバージョンを固定する（engines.node と peerDependencies は下で例外設定）
+  // ^ や ~ を付けずバージョンを固定する（peerDependencies は下で例外設定）
   "rangeStrategy": "pin",
 
   // 複数のメジャー更新があるときは別々の PR に分ける
@@ -103,14 +103,6 @@
     {
       "groupName": "artifact",
       "matchPackageNames": ["actions/download-artifact", "actions/upload-artifact"]
-    },
-
-    // engines.node は Vercel などの対応状況に合わせて手動管理するため、>=24 のような範囲指定を固定しない。
-    // すでに固定値（24.17.0 など）を書いているリポジトリではそのまま更新したいので auto にする。
-    {
-      "matchDepTypes": ["engines"],
-      "matchDepNames": ["node"],
-      "rangeStrategy": "auto"
     },
 
     // peerDependencies は互換性を保つため固定せず範囲を広げる
