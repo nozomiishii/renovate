@@ -37,7 +37,7 @@
     "@nozomiishii/postinstall": "2.11.0",
     "lefthook": "2.3.3",
     "oxfmt": "0.83.0",
-    "renovate": "45.39.1"
+    "renovate": "45.43.1"
   },
   "devEngines": {
     "packageManager": {
