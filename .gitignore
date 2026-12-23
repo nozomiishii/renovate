@@ -27,3 +27,5 @@ lefthook-local.yaml
 
 # pnpm
 .pnpm-store
+
+.worktrees/
