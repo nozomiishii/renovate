@@ -9,7 +9,7 @@
 #   pnpx lefthook run --verbose commit-msg
 #   pnpx lefthook run --verbose post-merge
 extends:
-  - ./node_modules/@nozomiishii/lefthook-config/recommended.yaml
+  - node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml
 
 pre-commit:
   jobs:

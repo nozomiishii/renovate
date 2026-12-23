@@ -26,17 +26,18 @@
   "scripts": {
     "format": "pnpm oxfmt . --check",
     "format:fix": "pnpm oxfmt .",
+    "lint:md": "pnpm remark .",
     "oxfmt": "oxfmt",
-    "postinstall": "postinstall",
+    "prepare": "lefthook install",
+    "remark": "remark --silently-ignore --no-stdout --quiet",
     "validate": "renovate-config-validator --strict default.json"
   },
   "devDependencies": {
-    "@nozomiishii/commitlint-config": "2.11.0",
-    "@nozomiishii/lefthook-config": "2.11.0",
-    "@nozomiishii/oxfmt-config": "2.11.0",
-    "@nozomiishii/postinstall": "2.11.0",
+    "@commitlint/cli": "21.3.0",
+    "@nozomiishii/config": "1.0.1",
     "lefthook": "2.3.3",
     "oxfmt": "0.83.0",
+    "remark-cli": "12.0.1",
     "renovate": "45.44.5"
   },
   "devEngines": {
