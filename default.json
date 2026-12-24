@@ -40,11 +40,8 @@
   // 複数のメジャー更新があるときは別々の PR に分ける
   "separateMultipleMajor": true,
 
-  // minor・patch は自動マージし、major だけ手動で確認する
+  // major を含め、CI が通った更新はすべて自動マージする（詳細: docs/自動マージ方針.md）
   "automerge": true,
-  "major": {
-    "automerge": false
-  },
 
   // 公開直後の危険な版を踏まないよう、全パッケージで 3 日待ってから更新する（詳細: docs/サプライチェーン攻撃対策.md）。
   // 脆弱性修正（vulnerabilityAlerts）は待機せずすぐ上がる。
