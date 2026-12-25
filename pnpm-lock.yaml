@@ -204,8 +204,8 @@ importers:
         specifier: 12.0.1
         version: 12.0.1(supports-color@7.2.0)
       renovate:
-        specifier: 45.49.0
-        version: 45.49.0(supports-color@7.2.0)(typanion@3.14.0)
+        specifier: 45.49.1
+        version: 45.49.1(supports-color@7.2.0)(typanion@3.14.0)
 
 packages:
 
@@ -4046,8 +4046,8 @@ packages:
   remark@15.0.1:
     resolution: {integrity: sha512-Eht5w30ruCXgFmxVUSlNWQ9iiimq07URKeFS3hNc8cUWy1llX4KDWfyEDZRycMc+znsN9Ux5/tJ/BFdgdOwA3A==}
 
-  renovate@45.49.0:
-    resolution: {integrity: sha512-40oCtwovzYer77FYX3qTN3rLixHAIg/mvX+LCgchJQRsxHWg2zLUgpsxAsB7gxaKEpkmKfyEecYvNXbuPMT/sg==}
+  renovate@45.49.1:
+    resolution: {integrity: sha512-QiV0MI5Ad6ufIDc8axB7HUjIFGgz9n0RbYwqvW7n/2PTCwivoO3SHCg8KBZLWRpyeC24nqUJdR/NAHfiSPKGWg==}
     engines: {node: ^24.22.3 || ^26.13.1, pnpm: ^11.0.0}
     hasBin: true
 
@@ -4524,8 +4524,8 @@ packages:
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
 
-  url-join@6.0.0:
-    resolution: {integrity: sha512-GrPbZO5/Il4fCWGbvu9nWsanTvCBOPluHf3lzCA+NlfTyObhpt4T6MufVyRj4HAkh3XARV1OTPGHmJfj6LI/jg==}
+  url-join@6.0.1:
+    resolution: {integrity: sha512-GnxPqmfpKlhsqkfIbSeVbQEHWMHAQdK04XAhPx+xIC8ysjS60n2TCfHl3ZV0McoeoMFEtxV0QSjFK/3GKWat4Q==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
   valibot@1.6.0:
@@ -9098,7 +9098,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  renovate@45.49.0(supports-color@7.2.0)(typanion@3.14.0):
+  renovate@45.49.1(supports-color@7.2.0)(typanion@3.14.0):
     dependencies:
       '@aws-sdk/client-codecommit': 3.1176.0
       '@aws-sdk/client-ec2': 3.1176.0
@@ -9216,7 +9216,7 @@ snapshots:
       tar: 8.1.8
       toml-eslint-parser: 1.0.3
       upath: 3.0.8
-      url-join: 6.0.0
+      url-join: 6.0.1
       validate-npm-package-name: 7.0.2
       xmldoc: 3.0.0
       yaml: 2.9.1
@@ -9749,7 +9749,7 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  url-join@6.0.0: {}
+  url-join@6.0.1: {}
 
   valibot@1.6.0(typescript@6.0.3):
     optionalDependencies:
