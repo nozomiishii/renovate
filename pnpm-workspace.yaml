@@ -6,7 +6,6 @@
 
 # 依存パッケージのライフサイクルスクリプトの許可リスト
 allowBuilds:
-  lefthook: false
   better-sqlite3: true # renovate → better-sqlite3 | リポジトリキャッシュに使用
   core-js-pure: true # renovate → @qnighy/marshal → @babel/runtime-corejs3 → core-js-pure | polyfill
   dtrace-provider: false # renovate → bunyan → dtrace-provider | macOS/Solaris の DTrace 連携用 optional 機能。失敗時は no-op fallback で動作するため build 不要

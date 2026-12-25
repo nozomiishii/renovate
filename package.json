@@ -28,14 +28,12 @@
     "format:fix": "pnpm oxfmt .",
     "lint:md": "pnpm remark .",
     "oxfmt": "oxfmt",
-    "prepare": "lefthook install",
     "remark": "remark --silently-ignore --no-stdout --quiet",
     "validate": "renovate-config-validator --strict default.json"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@nozomiishii/config": "1.0.1",
-    "lefthook": "2.3.3",
     "oxfmt": "0.83.0",
     "remark-cli": "12.0.1",
     "renovate": "45.46.0"
