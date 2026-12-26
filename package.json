@@ -28,7 +28,7 @@
     "format:fix": "pnpm oxfmt .",
     "lint:md": "pnpm remark .",
     "oxfmt": "oxfmt",
-    "remark": "remark --silently-ignore --no-stdout --quiet",
+    "remark": "remark --silently-ignore --no-stdout --quiet --ignore-path .gitignore --ignore-pattern .git",
     "validate": "renovate-config-validator --strict default.json"
   },
   "devDependencies": {
