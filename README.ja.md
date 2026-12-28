@@ -2,7 +2,7 @@
 
 [English](./README.md) | 日本語
 
-Nozomi's Recommended [Renovate](https://docs.renovatebot.com/) Config.
+Nozomi 推奨の [Renovate](https://docs.renovatebot.com/) 共有設定です。
 
 <!-- Main Image -->
 <br>
@@ -27,89 +27,36 @@ Nozomi's Recommended [Renovate](https://docs.renovatebot.com/) Config.
 </div>
 <br>
 
-## Gist
+## クイックスタート
+
+CLI で `.github/renovate.json` を生成します。
 
 ```bash
 npx -y @nozomiishii/renovate@latest
 ```
 
-## Manual
+手動で作成する場合は `.github/renovate.json` に次を記述します。
 
-```bash
-mkdir -p .github
+```json
+{
+  "extends": ["github>nozomiishii/renovate"]
+}
 ```
 
-```bash
-echo '{ "extends": ["github>nozomiishii/renovate"] }' > .github/renovate.json
-```
+Renovate App の追加や Dependabot alerts・security updates の設定手順は [リポジトリへの導入](docs/リポジトリへの導入.md) を参照してください。
 
-vulnerabilityAlertsを使えるようにgithubのレポジトリを設定する
+## 設定
 
-- <https://docs.renovatebot.com/configuration-options/#vulnerabilityalerts>
+共有設定はすべて [default.json](./default.json) にまとめています。各オプションの意図はインラインコメントを参照してください。
 
-```bash
-gh repo list \
-  --limit 1000 \
-  --json name \
-  --jq '.[].name' | while read -r repo; do
-    echo "Configuring: $repo"
-    gh api \
-      --method PUT \
-      -H "Accept: application/vnd.github+json" \
-      "/repos/nozomiishii/$repo/vulnerability-alerts"
-done
-```
+## カスタマイズ
 
-## Main
+リポジトリごとに挙動を調整する場合は `.github/renovate.json` で上書きします。よくある設定例は次のガイドにまとめています。
 
-[default.json](./default.json) に全設定を集約。各設定の意図はインラインコメントを参照。
+- [`packageRules` の書き方](docs/packageRulesの書き方.md): パッケージのグループ化、`allowedVersions` によるバージョン制限、`match*` の絞り込み
+- [JSONata カスタムマネージャー](docs/JSONataカスタムマネージャー.md): JSON・YAML・TOML の独自フィールドからのバージョン抽出（正規表現の例は [default.json](./default.json) を参照）
+- [自動マージ方針](docs/自動マージ方針.md): リポジトリやパッケージ単位での自動マージ抑止
 
 ## ドキュメント
 
-設定の設計判断は [docs/README.md](docs/README.md) を参照。
-
-## tips
-
-### 関連するパッケージをグループ化して一緒に更新したい
-
-```json
-{
-  "groupName": "storybook",
-  "matchPackageNames": ["/storybook/"]
-}
-```
-
-### 特定のバージョンで更新を止めたい
-
-```json
-{
-  "matchPackageNames": ["eslint"],
-  "description": "Not so many rules are supported with flat config",
-  "allowedVersions": "8.57.0"
-}
-```
-
-```json
-{
-  "matchPackageNames": ["node", "@types/node"],
-  "description": "Vercel does not support v22 yet https://vercel.com/docs/functions/runtimes/node-js/node-js-versions",
-  "allowedVersions": "22.x"
-}
-```
-
-### renovateが未対応の場所のバージョン上げたい
-
-```json
-{
-  "customManagers": [
-    {
-      "customType": "regex",
-      "fileMatch": ["(^|/)package\\.json$"],
-      "matchStrings": ["\"nodeVersion\":\\s*\"(?<currentValue>[^\"]+)\""],
-      "depNameTemplate": "node",
-      "datasourceTemplate": "node-version",
-      "versioningTemplate": "node"
-    }
-  ]
-}
-```
+設計判断や運用ノウハウの一覧は [docs/README.md](docs/README.md) を参照してください。

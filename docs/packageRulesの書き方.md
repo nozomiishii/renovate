@@ -44,15 +44,24 @@ aliases:
 }
 ```
 
-## `@types/node` の非 LTS メジャー更新を防ぐ
+## 特定のバージョン範囲に留める
 
-`@types/node` が非 LTS の奇数メジャー（Current）へ上がるのを防ぐには、`versioning: "node"` を適用する `workarounds:typesNodeVersioning` を `extends` に追加します。
+上位バージョンへの更新を一時的に止めたい場合は `allowedVersions` を指定します。実際に運用中のルールは [default.json](../default.json) の `packageRules` を参照してください。
 
 ```json
 {
-  "extends": ["workarounds:typesNodeVersioning"]
+  "packageRules": [
+    {
+      "matchPackageNames": ["example-pkg"],
+      "allowedVersions": "1.x"
+    }
+  ]
 }
 ```
+
+## `@types/node` の非 LTS メジャー更新を防ぐ
+
+`default.json` が継承する `config:best-practices` には `workarounds:typesNodeVersioning`（`versioning: "node"` を適用）がすでに含まれています。`github>nozomiishii/renovate` を継承していれば追加設定は不要です。`config:best-practices` を使わない個別構成でだけ明示的に追加します。
 
 ## 参考
 

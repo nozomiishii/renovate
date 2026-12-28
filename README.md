@@ -27,89 +27,36 @@ Nozomi's Recommended [Renovate](https://docs.renovatebot.com/) Config.
 </div>
 <br>
 
-## Gist
+## Quick Start
+
+Create `.github/renovate.json` with the CLI:
 
 ```bash
 npx -y @nozomiishii/renovate@latest
 ```
 
-## Manual
+Or create `.github/renovate.json` manually:
 
-```bash
-mkdir -p .github
+```json
+{
+  "extends": ["github>nozomiishii/renovate"]
+}
 ```
 
-```bash
-echo '{ "extends": ["github>nozomiishii/renovate"] }' > .github/renovate.json
-```
+For adding the Renovate GitHub App and configuring Dependabot alerts and security updates, see [Repository Setup](docs/リポジトリへの導入.md) (Japanese).
 
-Configure your GitHub repository to enable vulnerabilityAlerts.
+## Configuration
 
-- <https://docs.renovatebot.com/configuration-options/#vulnerabilityalerts>
+All shared settings are defined in [default.json](./default.json). See the inline comments (Japanese) for the intent behind each option.
 
-```bash
-gh repo list \
-  --limit 1000 \
-  --json name \
-  --jq '.[].name' | while read -r repo; do
-    echo "Configuring: $repo"
-    gh api \
-      --method PUT \
-      -H "Accept: application/vnd.github+json" \
-      "/repos/nozomiishii/$repo/vulnerability-alerts"
-done
-```
+## Customization
 
-## Main
+To adjust behavior per repository, override options in `.github/renovate.json`. Common patterns are documented in the guides below:
 
-All settings are consolidated in [default.json](./default.json). See the inline comments for the intent behind each option.
+- [`packageRules` Guide](docs/packageRulesの書き方.md) (Japanese): grouping related packages, capping versions with `allowedVersions`, and narrowing `match*` rules
+- [JSONata Custom Managers](docs/JSONataカスタムマネージャー.md) (Japanese): tracking versions in custom JSON, YAML, and TOML fields (see [default.json](./default.json) for regex examples)
+- [Automerge Policy](docs/自動マージ方針.md) (Japanese): opting out of automerge per repository or package
 
 ## Docs
 
-Design notes and decisions for this shared config are collected in [docs/README.md](docs/README.md) (Japanese).
-
-## tips
-
-### Group related packages and update them together
-
-```json
-{
-  "groupName": "storybook",
-  "matchPackageNames": ["/storybook/"]
-}
-```
-
-### Pin a package to a specific version
-
-```json
-{
-  "matchPackageNames": ["eslint"],
-  "description": "Not so many rules are supported with flat config",
-  "allowedVersions": "8.57.0"
-}
-```
-
-```json
-{
-  "matchPackageNames": ["node", "@types/node"],
-  "description": "Vercel does not support v22 yet https://vercel.com/docs/functions/runtimes/node-js/node-js-versions",
-  "allowedVersions": "22.x"
-}
-```
-
-### Bump versions in places Renovate does not support out of the box
-
-```json
-{
-  "customManagers": [
-    {
-      "customType": "regex",
-      "fileMatch": ["(^|/)package\\.json$"],
-      "matchStrings": ["\"nodeVersion\":\\s*\"(?<currentValue>[^\"]+)\""],
-      "depNameTemplate": "node",
-      "datasourceTemplate": "node-version",
-      "versioningTemplate": "node"
-    }
-  ]
-}
-```
+Design decisions and operational notes are collected in [docs/README.md](docs/README.md) (Japanese).
