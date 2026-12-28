@@ -140,12 +140,12 @@
       "matchPackageNames": ["opentofu/opentofu"]
     },
 
-    // mise の op は aqua 経由だと更新先を引けないため、タグが一致する公式 Docker イメージを参照する。
+    // mise の 1Password CLI（aqua:1password/cli / op）は aqua 経由だと更新先を引けないため、タグが一致する公式 Docker イメージを参照する。
     // versioning は元の aqua 基準になるため明示し、mise.toml に書けない digest pin はオフにする（mise は自動抑止の対象外）。
     // https://github.com/nozomiishii/renovate/issues/852
     {
       "matchManagers": ["mise"],
-      "matchDepNames": ["op"],
+      "matchDepNames": ["aqua:1password/cli", "op"],
       "overrideDatasource": "docker",
       "overridePackageName": "1password/op",
       "versioning": "docker",
