@@ -115,7 +115,7 @@
       "allowedVersions": "6.x"
     },
 
-    // ブランチごとのプレビュー版を誤って拾わないよう、rc タグがある 3 パッケージだけ rc を追う。
+    // ブランチごとのプレビュー版を誤って拾わないよう、rc タグがある対象パッケージだけ rc を追う。
     // 1.0.0 正式版が出たらこのルールは削除する。
     // https://github.com/nozomiishii/dev/issues/3310
     {
@@ -177,8 +177,8 @@
 
     // lefthook.yaml の「bunx <pkg>@<version>」（非 Node リポジトリ向け）
     // 例:
-    //   # renovate: datasource=npm depName=@nozomiishii/commitlint-config
-    //   run: bunx -p @nozomiishii/commitlint-config@1.5.0 nozo-commitlint --edit {1}
+    //   # renovate: datasource=npm depName=@scope/pkg
+    //   run: bunx -p @scope/pkg@1.0.0 <command>
     {
       "customType": "regex",
       "managerFilePatterns": ["/(^|/)lefthook\\.ya?ml$/"],

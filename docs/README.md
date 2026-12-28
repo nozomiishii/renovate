@@ -16,6 +16,6 @@ aliases:
 - [サプライチェーン攻撃対策](サプライチェーン攻撃対策.md): 3 日間の待機を Renovate 側で持つ理由と pnpm 側の設定方針
 - [自動マージ方針](自動マージ方針.md): `major` 更新を含めて CI 基準で自動マージする理由と注意点
 - [Mend ホスト版の反映遅れ](Mendホスト版の反映遅れ.md): OSS リリースとの時差と現行バージョンの確認方法
-- [`packageRules` の書き方](packageRulesの書き方.md): `match*` や `groupName` などの注意点
+- [`packageRules` の書き方](packageRulesの書き方.md): `match*`・`groupName`・`allowedVersions` などの書き方と注意点
 - [JSONata カスタムマネージャー](JSONataカスタムマネージャー.md): 独自ファイルから依存関係を抽出するときの注意点
 - [ローカル検証](ローカル検証.md): `renovate --platform=local` と `pnpm validate` による手元確認
