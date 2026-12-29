@@ -6,7 +6,6 @@
 
 # 依存パッケージのライフサイクルスクリプトの許可リスト
 allowBuilds:
-  better-sqlite3: true # renovate → better-sqlite3 | リポジトリキャッシュに使用
   core-js-pure: true # renovate → @qnighy/marshal → @babel/runtime-corejs3 → core-js-pure | polyfill
   dtrace-provider: false # renovate → bunyan → dtrace-provider | macOS/Solaris の DTrace 連携用 optional 機能。失敗時は no-op fallback で動作するため build 不要
   esbuild: false # @nozomiishii/config → storybook → esbuild | Storybook 共通設定の間接依存として入るだけでこのリポジトリでは使わないため build 不要
@@ -28,3 +27,8 @@ savePrefix: ""
 
 # ログ出力形式をカスタマイズ
 reporter: append-only
+
+# ロックファイルから消えたパッケージの許可設定を自動で削除する
+permissions:
+  unused: prune
+  rules: {}
