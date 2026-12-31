@@ -37,7 +37,7 @@
     "@nozomiishii/config": "1.6.0",
     "oxfmt": "0.84.0",
     "remark-cli": "12.0.1",
-    "renovate": "45.56.1",
+    "renovate": "45.57.0",
     "secretlint": "15.5.0"
   },
   "devEngines": {
